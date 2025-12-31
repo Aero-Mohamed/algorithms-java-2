@@ -10,6 +10,11 @@ public class TreeImplementation {
         public Node(int value) {
             this.value = value;
         }
+
+        @Override
+        public String toString() {
+            return "Node="+value;
+        }
     }
 
     private Node root;
@@ -40,6 +45,20 @@ public class TreeImplementation {
             }
         }
 
+    }
+
+    public boolean find(int value)
+    {
+        var current = root;
+
+        while(current != null) {
+            if(value == current.value) return true;
+
+            if(value > current.value) current = current.right;
+            else current = current.left;
+        }
+
+        return false;
     }
 
 }

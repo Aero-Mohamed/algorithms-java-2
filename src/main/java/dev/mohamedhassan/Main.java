@@ -9,8 +9,10 @@ public class Main {
     public static void chapterBinaryTree()
     {
         var tree = new TreeImplementation();
-        tree.insert(10);
-        tree.insert(5);
-        tree.insert(15);
+        var values = new int[]{7, 4, 9, 1, 6, 8, 10};
+        for (var v: values) tree.insert(v);
+
+        System.out.println(tree.find(11));
+
     }
 }
