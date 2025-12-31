@@ -65,6 +65,19 @@ public class TreeImplementation {
         return false;
     }
 
+
+    public int height()
+    {
+        return height(root);
+    }
+
+    private int height(Node rt)
+    {
+        if(rt == null || (rt.left == null && rt.right == null) ) return 0;
+
+        return 1 + Math.max(height(rt.left), height(rt.right));
+    }
+
     public void traversePreOrder(){
         traversePreOrder(root);
     }
