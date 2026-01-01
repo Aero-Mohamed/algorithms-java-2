@@ -12,6 +12,10 @@ public class Main {
         var values = new int[]{7, 4, 9, 1, 6, 8, 10};
         for (var v: values) tree.insert(v);
 
-        System.out.println(tree.minBinarySearchTree());
+        var tree2 = new BinaryTreeImplementation();
+        var values2 = new int[]{7, 4, 1, 9, 10, 8, 6};
+        for (var v: values2) tree2.insert(v);
+
+        System.out.println(tree.isEqual(tree2));
     }
 }

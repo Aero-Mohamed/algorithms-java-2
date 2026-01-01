@@ -65,6 +65,22 @@ public class BinaryTreeImplementation {
         return false;
     }
 
+    public boolean isEqual(BinaryTreeImplementation tree) {
+        if(tree == null) return false;
+
+        return isEqual(root, tree.root);
+    }
+
+    private boolean isEqual(Node rt1, Node rt2)
+    {
+        boolean areEqual = rt1.value == rt2.value;
+
+        if(rt1.left != null) areEqual = areEqual && isEqual(rt1.left, rt2.left);
+        if(rt1.right != null) areEqual = areEqual && isEqual(rt1.right, rt2.right);
+
+        return areEqual;
+    }
+
     public int minBinarySearchTree()
     {
         if(root == null) throw new IllegalStateException("Empty Tree");
