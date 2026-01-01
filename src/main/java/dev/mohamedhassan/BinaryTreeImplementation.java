@@ -1,6 +1,6 @@
 package dev.mohamedhassan;
 
-public class TreeImplementation {
+public class BinaryTreeImplementation {
 
     public Node getRoot() {
         return root;
@@ -65,6 +65,30 @@ public class TreeImplementation {
         return false;
     }
 
+    public int minBinarySearchTree()
+    {
+        if(root == null) throw new IllegalStateException("Empty Tree");
+
+        var current = root;
+        while (current.left != null) {
+            current = current.left;
+        }
+
+        return current.value;
+    }
+
+    public int minBinaryTree(){ return minBinaryTree(root); }
+
+    private int minBinaryTree(Node rt)
+    {
+        if(rt == null) throw new IllegalStateException("Empty Tree");
+
+        int minValue = rt.value;
+        if(rt.left != null) minValue = Math.min(minBinaryTree(rt.left), minValue);
+        if(rt.right != null) minValue = Math.min(minBinaryTree(rt.right), minValue);
+
+        return minValue;
+    }
 
     public int height()
     {
