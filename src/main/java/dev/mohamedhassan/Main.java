@@ -16,7 +16,6 @@ public class Main {
         var values2 = new int[]{7, 4, 1, 9, 10, 8, 6};
         for (var v: values2) tree2.insert(v);
 
-        var list = tree.getNodesAtDistanceNode(2);
-        list.forEach(System.out::println);
+        tree.traverseLevelOrder();
     }
 }

@@ -1,5 +1,6 @@
 package dev.mohamedhassan;
 
+import javax.crypto.spec.PSource;
 import java.util.ArrayList;
 
 public class BinaryTreeImplementation {
@@ -72,6 +73,14 @@ public class BinaryTreeImplementation {
         var left = root.left;
         root.left = root.right;
         root.right = left;
+    }
+
+    public void traverseLevelOrder()
+    {
+        for(int i =0; i <= height(); i++){
+            getNodesAtDistanceNode(i).forEach(System.out::println);
+            System.out.println("---");
+        }
     }
 
     public ArrayList<Node> getNodesAtDistanceNode(int k)
