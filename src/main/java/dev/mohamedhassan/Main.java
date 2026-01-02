@@ -16,6 +16,7 @@ public class Main {
         var values2 = new int[]{7, 4, 1, 9, 10, 8, 6};
         for (var v: values2) tree2.insert(v);
 
-        System.out.println(tree.isEqual(tree2));
+        tree.swapRoot();
+        System.out.println(tree.isValid());
     }
 }

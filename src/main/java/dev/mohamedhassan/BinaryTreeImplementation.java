@@ -65,6 +65,27 @@ public class BinaryTreeImplementation {
         return false;
     }
 
+    public void swapRoot()
+    {
+        var left = root.left;
+        root.left = root.right;
+        root.right = left;
+    }
+
+    public boolean isValid() { return isValid(root); }
+
+    private boolean isValid(Node rt)
+    {
+        if(rt == null) return true;
+
+        boolean isValid = true;
+
+        if(rt.left != null) isValid = rt.left.value < rt.value;
+        if(rt.right != null) isValid = isValid && rt.right.value > rt.value;
+
+        return isValid && isValid(rt.left) && isValid(rt.right);
+    }
+
     public boolean isEqual(BinaryTreeImplementation tree) {
         if(tree == null) return false;
 
