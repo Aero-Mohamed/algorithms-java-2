@@ -1,5 +1,7 @@
 package dev.mohamedhassan;
 
+import java.util.ArrayList;
+
 public class BinaryTreeImplementation {
 
     public Node getRoot() {
@@ -70,6 +72,25 @@ public class BinaryTreeImplementation {
         var left = root.left;
         root.left = root.right;
         root.right = left;
+    }
+
+    public ArrayList<Node> getNodesAtDistanceNode(int k)
+    {
+        var list = new ArrayList<Node>();
+        getNodesAtDistanceNode(root, k, list);
+        return list;
+    }
+
+    private void getNodesAtDistanceNode(Node rt, int k, ArrayList<Node> list)
+    {
+        if(rt == null) return;
+        if(k == 0) {
+            list.add(rt);
+            return;
+        }
+
+        getNodesAtDistanceNode(rt.left, k-1, list);
+        getNodesAtDistanceNode(rt.right, k-1, list);
     }
 
     public boolean isValid() { return isValid(root); }
