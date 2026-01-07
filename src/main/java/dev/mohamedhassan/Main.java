@@ -13,7 +13,7 @@ public class Main {
     public static void chapterAvlTree()
     {
         var tree = new AVLTreeImplementation();
-        var values = new int[]{7, 4, 9, 1, 6, 8, 10};
+        var values = new int[]{10, 20, 30};
         for (var v: values) tree.insert(v);
         System.out.println(tree.getRoot());
     }
