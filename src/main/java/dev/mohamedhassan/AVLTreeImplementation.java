@@ -12,7 +12,6 @@ public class AVLTreeImplementation {
         private Node left;
         private Node right;
         private int height;
-        private int balanceFactor;
 
         public Node(int value) {
             this.value = value;
@@ -36,15 +35,53 @@ public class AVLTreeImplementation {
         else
             current.right = insert(current.right, value);
 
-        current.height = Math.max(height(current.right), height(current.right)) + 1;
-        current.balanceFactor = balanceFactor(current);
+        current.height = Math.max(height(current.right), height(current.left)) + 1;
 
-        if(isLeftHeavy(current))
-            System.out.println(current.value + " is left heavy");
-        else if (isRightHeavy(current))
-            System.out.println(current.value + " is right heavy");
+        return balance(current);
+    }
+
+    private Node balance(Node current) {
+        if(isLeftHeavy(current)){
+            if(balanceFactor(current.left) < 0)
+                current.left = leftRotate(current.left);
+            return rightRotate(current);
+
+        } else if (isRightHeavy(current)) {
+            if(balanceFactor(current.right) > 0)
+                current.right = rightRotate(current.right);
+            return leftRotate(current);
+        }
 
         return current;
+    }
+
+    private Node leftRotate(Node root)
+    {
+        var newRoot = root.right;
+        root.right = newRoot.left;
+        newRoot.left = root;
+
+        setHeight(root);
+        setHeight(newRoot);
+
+        return newRoot;
+    }
+
+    private Node rightRotate(Node root)
+    {
+        var newRoot = root.left;
+        root.left = newRoot.right;
+        newRoot.right = root;
+
+        setHeight(root);
+        setHeight(newRoot);
+
+        return newRoot;
+    }
+
+    private void setHeight(Node node)
+    {
+        node.height = Math.max(height(node.left), height(node.right)) + 1;
     }
 
     private int height(Node node)
